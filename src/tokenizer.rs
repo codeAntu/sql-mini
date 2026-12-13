@@ -37,7 +37,7 @@ pub enum SqlError {
 pub fn tokenize_query(query: &str) -> Result<Vec<Token>, SqlError> {
     let mut tokens = Vec::new();
     let mut word = String::new();
-    let mut chars = query.chars().peekable();
+    let mut chars = query.  chars().peekable();
 
     while let Some(c) = chars.next() {
         match c {
