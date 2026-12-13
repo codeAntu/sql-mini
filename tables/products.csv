@@ -1,0 +1,16 @@
+id,name,sku,category,brand,price,stock,is_available
+1,Mechanical Keyboard,EL-KB-001,Electronics,KeyChron,89.99,42,true
+2,USB-C Hub,EL-HB-002,Electronics,Anker,34.50,120,true
+3,Notebook A5,ST-NB-003,Stationery,Moleskine,6.25,300,true
+4,Desk Lamp,HM-LP-004,Home,IKEA,24.00,85,true
+5,Water Bottle,HM-BT-005,Home,Hydro Flask,12.99,200,true
+6,Sticky Notes,ST-SN-006,Stationery,3M,3.50,500,true
+7,Wireless Mouse,EL-MS-007,Electronics,Logitech,29.99,150,true
+8,Monitor Stand,HM-ST-008,Home,SimpleHouseware,39.00,60,true
+9,Gel Pen Pack,ST-PN-009,Stationery,Pilot,4.75,400,true
+10,Noise Cancelling Headphones,EL-HP-010,Electronics,Sony,199.00,25,true
+11,Desk Mat,HM-MT-011,Home,Corsair,19.99,90,true
+12,Highlighter Set,ST-HL-012,Stationery,Stabilo,5.50,250,true
+13,Webcam HD,EL-WC-013,Electronics,Logitech,59.99,0,false
+14,Cable Organizer,HM-CO-014,Home,Cable Matters,8.99,180,true
+15,Planner 2024,ST-PL-015,Stationery,Leuchtturm,14.00,70,true

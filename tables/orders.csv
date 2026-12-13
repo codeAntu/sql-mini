@@ -1,0 +1,16 @@
+id,user_id,status,payment_method,shipping_city,total,ordered_at
+1,1,shipped,card,London,102.49,2024-05-01
+2,2,pending,paypal,Manchester,34.50,2024-05-03
+3,1,delivered,card,London,49.98,2024-05-07
+4,3,shipped,card,Washington,100.49,2024-05-10
+5,5,cancelled,card,Boston,34.50,2024-05-12
+6,6,delivered,bank_transfer,Stanford,228.99,2024-05-20
+7,8,shipped,card,Oxford,64.74,2024-06-02
+8,4,pending,paypal,Helsinki,89.99,2024-06-08
+9,9,delivered,card,Hampton,43.50,2024-06-15
+10,11,shipped,card,New York,238.99,2024-06-22
+11,12,pending,card,Portland,19.99,2024-07-01
+12,3,delivered,paypal,Washington,14.00,2024-07-10
+13,1,shipped,card,London,29.99,2024-07-18
+14,5,delivered,card,Boston,8.99,2024-08-01
+15,8,cancelled,paypal,Oxford,199.00,2024-08-05
