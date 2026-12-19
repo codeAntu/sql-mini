@@ -12,7 +12,7 @@ pub enum Projection {
 #[derive(Debug, PartialEq)]
 pub enum Value {
     Number(f64),
-    Text(String),
+    StringLit(String),
 }
 
 #[derive(Debug, PartialEq)]
@@ -39,17 +39,27 @@ pub fn parse_query(tokens: Vec<Token>) -> Result<Query, String> {
     expect_keyword(&mut tokens, Keyword::From)?;
     let table = get_table_name(&mut tokens)?;
 
-     match tokens.next() {
-        Some(Token::Keyword(Keyword::Where)) => {
-            let filter = parse_condition(&mut tokens)?;
-        }
-        Some(Token::Keyword(Keyword::OrderBy)) => {
-            let order_by = parse_order_by(&mut tokens)?;
-        }
-        _ => (),
+    let mut filter = None;
+    if matches!(tokens.peek(), Some(Token::Keyword(Keyword::Where))) {
+        tokens.next();
+        filter = Some(parse_condition(&mut tokens)?);
     }
 
-    Ok(Query { select, table, filter, order_by })
+    let mut order_by = None;
+    if matches!(tokens.peek(), Some(Token::Keyword(Keyword::Order))) {
+        tokens.next();
+        order_by = Some(parse_order_by(&mut tokens)?);
+    }
+    if !tokens.peek().is_none() {
+        return Err(format!("expected end of query, got {:?}", tokens.peek()));
+    }
+
+    Ok(Query {
+        select,
+        table,
+        filter,
+        order_by,
+    })
 }
 
 pub fn expect_keyword(
@@ -64,51 +74,72 @@ pub fn expect_keyword(
 }
 
 pub fn parse_projection(tokens: &mut Peekable<IntoIter<Token>>) -> Result<Projection, String> {
+    if matches!(tokens.peek(), Some(Token::Star)) {
+        tokens.next();
+        return Ok(Projection::All);
+    }
+
     let mut columns = Vec::new();
 
     loop {
+        match tokens.next() {
+            Some(Token::Identifier(id)) => columns.push(id),
+            other => return Err(format!("expected identifier, got {:?}", other)),
+        }
+
         match tokens.peek() {
-            Some(Token::Star) => {
-                tokens.next();
-                return Ok(Projection::All);
-            }
-            Some(Token::Identifier(id)) => {
-                columns.push(id.clone());
-                tokens.next();
-            }
             Some(Token::Comma) => {
                 tokens.next();
             }
             _ => break,
         }
     }
-
-    if columns.is_empty() {
-        return Ok(Projection::All);
-    }
-
     Ok(Projection::Columns(columns))
 }
-
-//  get table name  
-
 
 fn get_table_name(tokens: &mut Peekable<IntoIter<Token>>) -> Result<String, String> {
     match tokens.next() {
         Some(Token::Identifier(id)) => Ok(id),
         Some(token) => Err(format!("expected identifier, got {:?}", token)),
-        None => Err(format!("expected identifier, got end of query")),
+        None => Err("expected identifier, got end of query".into()),
     }
 }
 
+pub fn parse_condition(tokens: &mut Peekable<IntoIter<Token>>) -> Result<Condition, String> {
+    let left;
+    match tokens.next() {
+        Some(Token::Identifier(id)) => left = id,
+        Some(token) => return Err(format!("expected identifier, got {:?}", token)),
+        None => return Err(format!("expected identifier, got end of query")),
+    }
 
-fn parse_condition(tokens: &mut Peekable<IntoIter<Token>>) -> Result<Condition, String> {
-     
-     
+    let operator: Operator;
+    match tokens.next() {
+        Some(Token::Operator(op)) => operator = op,
+        Some(token) => return Err(format!("expected operator, got {:?}", token)),
+        None => return Err(format!("expected operator, got end of query")),
+    }
 
+    let right: Value;
+    match tokens.next() {
+        Some(Token::Number(num)) => right = Value::Number(num),
+        Some(Token::StringLit(text)) => right = Value::StringLit(text),
+        Some(token) => return Err(format!("expected number or text, got {:?}", token)),
+        None => return Err(format!("expected number or text, got end of query")),
+    }
 
+    Ok(Condition {
+        column: left,
+        op: operator,
+        value: right,
+    })
+}
 
-
-
-
+fn parse_order_by(tokens: &mut Peekable<IntoIter<Token>>) -> Result<String, String> {
+    expect_keyword(tokens, Keyword::By)?;
+    match tokens.next() {
+        Some(Token::Identifier(id)) => Ok(id),
+        Some(token) => Err(format!("expected identifier, got {:?}", token)),
+        None => Err("expected identifier, got end of query".into()),
+    }
 }
