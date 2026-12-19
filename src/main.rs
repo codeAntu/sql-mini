@@ -1,13 +1,29 @@
-use sql_mini::{parse_query, tokenize_query};
+use sql_mini::{execute_query, parse_query, tokenize_query};
 
-const QUERY: &str = "SELECT name, age FROM user WHERE age > 30 ORDER BY age";
+const QUERY: &str = "SELECT *  FROM users WHERE age > 30 ORDER BY age";
 
 fn main() {
-    match tokenize_query(QUERY) {
-        Ok(tokens) => match parse_query(tokens) {
-            Ok(query) => println!("{:?}", query),
-            Err(e) => eprintln!("parse error: {e}"),
-        },
-        Err(e) => eprintln!("tokenize error: {:?}", e),
+    let tokens = match tokenize_query(QUERY) {
+        Ok(t) => t,
+        Err(e) => {
+            eprintln!("tokenize error: {e:?}");
+            return;
+        }
+    };
+
+    let query = match parse_query(tokens) {
+        Ok(q) => q,
+        Err(e) => {
+            eprintln!("parse error: {e}");
+            return;
+        }
+    };
+
+
+    println!("{query:#?}");
+
+    match execute_query(&query) {
+        Ok(()) => println!("ok"),
+        Err(e) => eprintln!("execute error: {e}"),
     }
 }
