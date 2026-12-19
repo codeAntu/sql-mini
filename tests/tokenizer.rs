@@ -1,4 +1,4 @@
-use crate::*;
+use sql_mini::*;
 
 fn tok(q: &str) -> Vec<Token> {
     tokenize_query(q).expect("expected Ok tokens")
