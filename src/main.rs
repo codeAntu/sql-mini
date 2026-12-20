@@ -23,7 +23,7 @@ fn main() {
     println!("{query:#?}");
 
     match execute_query(&query) {
-        Ok(()) => println!("ok"),
+        Ok(result) => println!("{result:#?}"),
         Err(e) => eprintln!("execute error: {e}"),
     }
 }
