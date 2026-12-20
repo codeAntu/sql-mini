@@ -7,12 +7,12 @@ fn greater_than() {
         "SELECT name FROM users WHERE age > 80",
         &["name"],
         &[
-            &["Ken Thompson"],
-            &["Barbara Liskov"],
             &["Grace Hopper"],
-            &["Donald Knuth"],
             &["Margaret Hamilton"],
+            &["Donald Knuth"],
+            &["Barbara Liskov"],
             &["Katherine Johnson"],
+            &["Ken Thompson"],
         ],
     );
 }

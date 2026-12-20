@@ -1,6 +1,6 @@
 use sql_mini::{execute_query, parse_query, tokenize_query};
 
-const QUERY: &str = "SELECT *  FROM users WHERE age > 30 ORDER BY age";
+const QUERY: &str = "SELECT name, age , city  FROM users WHERE age > 85 ORDER BY age";
 
 fn main() {
     let tokens = match tokenize_query(QUERY) {
@@ -20,10 +20,11 @@ fn main() {
     };
 
 
-    println!("{query:#?}");
+    println!("query:\n{QUERY}\n");
+    println!("parsed:\n{query:#?}\n");
 
     match execute_query(&query) {
-        Ok(result) => println!("{result:#?}"),
+        Ok(result) => println!("result:\n{result:#?}"),
         Err(e) => eprintln!("execute error: {e}"),
     }
 }

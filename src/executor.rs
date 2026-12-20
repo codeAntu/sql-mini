@@ -28,23 +28,15 @@ pub fn table_exists(name: &str) -> bool {
 pub fn execute_query(query: &Query) -> Result<QueryResult, String> {
     let (text, column_index) = validate_query(query)?;
 
-    println!("text:\n{text}");
-    println!("column index: {column_index:#?}");
-    println!("position of age: {:?}", column_index.get("age"));
-
     let mut rows: Vec<&str> = text.lines().skip(1).collect();
 
     if let Some(condition) = &query.filter {
         rows = apply_filter(rows, condition, &column_index);
-        println!("filtered rows: {rows:#?}");
     }
 
     if let Some(order_by) = &query.order_by {
         apply_order_by(&mut rows, order_by, &column_index);
-        println!("ordered rows: {rows:#?}");
     }
-
-   
 
     let rows = apply_projection(rows, &query.select, &column_index);
 

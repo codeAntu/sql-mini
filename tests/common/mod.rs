@@ -1,3 +1,5 @@
+#![allow(dead_code)]
+
 use sql_mini::{execute_query, parse_query, tokenize_query, QueryResult};
 
 pub fn run(sql: &str) -> Result<QueryResult, String> {
@@ -20,4 +22,8 @@ pub fn ok(sql: &str, columns: &[&str], rows: &[&[&str]]) {
 pub fn err(sql: &str, needle: &str) {
     let e = run(sql).expect_err(&format!("expected error for: {sql}"));
     assert!(e.contains(needle), "query: {sql}\nerror: {e}");
+}
+
+pub fn fails(sql: &str) {
+    assert!(run(sql).is_err(), "expected error for: {sql}");
 }
